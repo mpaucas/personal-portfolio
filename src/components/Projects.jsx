@@ -4,11 +4,11 @@ import colorSharp2 from "../assets/img/color-sharp2.png";
 import netflixImg from "../assets/img/covers/netflix.svg";
 import shortlinkImg from "../assets/img/covers/shortlink.svg";
 import consolidadoImg from "../assets/img/covers/consolidado.svg";
-import appJuntosImg from "../assets/img/covers/appjuntos.svg";
+import cardiologiaImg from "../assets/img/covers/cardiologia.svg";
 import calculadoraImg from "../assets/img/covers/calculadora.svg";
 import climaImg from "../assets/img/covers/clima.svg";
 import piedraImg from "../assets/img/covers/piedra.svg";
-import ecommerceImg from "../assets/img/covers/ecommerce.svg";
+import dragDropImg from "../assets/img/covers/dragdrop.svg";
 import estudiantesImg from "../assets/img/covers/estudiantes.svg";
 
 export const Projects = () => {
@@ -36,11 +36,11 @@ export const Projects = () => {
             isPrivate: true,
         },
         {
-            title: "App Juntos",
-            description: "Sitio web institucional responsive construido con HTML, CSS y JavaScript.",
-            tags: ["HTML", "CSS", "JavaScript"],
-            imgUrl: appJuntosImg,
-            repoUrl: "https://github.com/mpaucas/appjuntos",
+            title: "Página Cardiología",
+            description: "Sitio web para una clínica de cardiología, con secciones informativas y diseño responsive.",
+            tags: ["HTML", "CSS"],
+            imgUrl: cardiologiaImg,
+            repoUrl: "https://github.com/mpaucas/PaginaCardiologia",
         },
         {
             title: "Calculadora",
@@ -64,11 +64,11 @@ export const Projects = () => {
             repoUrl: "https://github.com/mpaucas/Piedra-Papel-y-Tijeras",
         },
         {
-            title: "E-commerce Lion",
-            description: "Tienda online con carrito, gestión de productos, facturación PDF y panel administrativo.",
-            tags: ["PHP", "MVC", "MySQL"],
-            imgUrl: ecommerceImg,
-            isPrivate: true,
+            title: "Drag & Drop",
+            description: "Interfaz para arrastrar y soltar elementos con HTML5, JavaScript y estilos CSS.",
+            tags: ["HTML", "CSS", "JavaScript"],
+            imgUrl: dragDropImg,
+            repoUrl: "https://github.com/mpaucas/Drag-Drop",
         },
         {
             title: "Estudiantes App",
