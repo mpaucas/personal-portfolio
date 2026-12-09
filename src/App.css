@@ -779,3 +779,48 @@ nav.navbar a.navbar-brand img {
     width: 120px;
   }
 }
+
+/* La informacion de cada proyecto queda visible sin depender del hover */
+.project .proj-imgbx::before {
+  background: linear-gradient(180deg, rgba(5, 7, 13, 0) 30%, rgba(5, 7, 13, 0.94) 100%);
+  opacity: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.project .proj-imgbx:hover::before {
+  background: linear-gradient(90.21deg, rgba(170, 54, 124, 0.9) -5.91%, rgba(74, 47, 189, 0.9) 111.58%);
+}
+.project .proj-imgbx img {
+  transition: transform 0.4s ease-in-out;
+}
+.project .proj-imgbx:hover img {
+  transform: scale(1.04);
+}
+.project .proj-txtx {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transform: none;
+  text-align: left;
+  padding: 16px 18px;
+  opacity: 1;
+}
+.project .proj-imgbx:hover .proj-txtx {
+  top: auto;
+  opacity: 1;
+}
+.project .proj-txtx h4 {
+  font-size: 21px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+.project .proj-txtx .proj-desc {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+.project .proj-tags,
+.project .proj-links {
+  justify-content: flex-start;
+}
