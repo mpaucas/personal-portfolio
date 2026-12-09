@@ -1,42 +1,81 @@
-import { Container, Row, Col, Tab, Nav } from "react-bootstrap";
+import { Container, Row, Col } from "react-bootstrap";
 import { ProjectCard } from "./ProjectCard";
-import projImg1 from "../assets/img/project-img1.png";
-import projImg2 from "../assets/img/project-img2.png";
-import projImg3 from "../assets/img/project-img3.png";
 import colorSharp2 from "../assets/img/color-sharp2.png";
+import netflixImg from "../assets/img/covers/netflix.svg";
+import shortlinkImg from "../assets/img/covers/shortlink.svg";
+import consolidadoImg from "../assets/img/covers/consolidado.svg";
+import appJuntosImg from "../assets/img/covers/appjuntos.svg";
+import calculadoraImg from "../assets/img/covers/calculadora.svg";
+import climaImg from "../assets/img/covers/clima.svg";
+import piedraImg from "../assets/img/covers/piedra.svg";
+import ecommerceImg from "../assets/img/covers/ecommerce.svg";
+import estudiantesImg from "../assets/img/covers/estudiantes.svg";
 
 export const Projects = () => {
-
     const projects = [
         {
-            title: "Business Startup",
-            description: "Design & Development",
-            imgUrl: projImg1,
+            title: "Netflix Clone",
+            description: "Clon de Netflix con autenticación, catálogo y reproducción. Desplegado en Firebase.",
+            tags: ["React", "Firebase", "Tailwind"],
+            imgUrl: netflixImg,
+            repoUrl: "https://github.com/mpaucas/netflix-clon",
+            demoUrl: "https://prueba1-1579557187583.web.app/Home",
         },
         {
-            title: "Business Startup",
-            description: "Design & Development",
-            imgUrl: projImg2,
+            title: "ShortLink",
+            description: "Acortador de URLs con SSR, base de datos PostgreSQL y panel de enlaces.",
+            tags: ["React Router 7", "Prisma", "PostgreSQL"],
+            imgUrl: shortlinkImg,
+            isPrivate: true,
         },
         {
-            title: "Business Startup",
-            description: "Design & Development",
-            imgUrl: projImg3,
+            title: "Consolidado",
+            description: "Sistema empresarial en .NET con arquitectura de monolito modular, identidad y documentación.",
+            tags: [".NET", "Modular Monolith", "Docusaurus"],
+            imgUrl: consolidadoImg,
+            isPrivate: true,
         },
         {
-            title: "Business Startup",
-            description: "Design & Development",
-            imgUrl: projImg1,
+            title: "App Juntos",
+            description: "Sitio web institucional responsive construido con HTML, CSS y JavaScript.",
+            tags: ["HTML", "CSS", "JavaScript"],
+            imgUrl: appJuntosImg,
+            repoUrl: "https://github.com/mpaucas/appjuntos",
         },
         {
-            title: "Business Startup",
-            description: "Design & Development",
-            imgUrl: projImg2,
+            title: "Calculadora",
+            description: "Calculadora web con operaciones básicas y manejo de estado en JavaScript.",
+            tags: ["JavaScript", "HTML", "CSS"],
+            imgUrl: calculadoraImg,
+            repoUrl: "https://github.com/mpaucas/Calculadora",
         },
         {
-            title: "Business Startup",
-            description: "Design & Development",
-            imgUrl: projImg3,
+            title: "Página del Clima",
+            description: "Consulta del clima por ciudad consumiendo una API pública y actualización dinámica.",
+            tags: ["JavaScript", "API", "CSS"],
+            imgUrl: climaImg,
+            repoUrl: "https://github.com/mpaucas/PaginaClima",
+        },
+        {
+            title: "Piedra, Papel o Tijeras",
+            description: "Juego clásico contra la máquina con marcador y animaciones en CSS.",
+            tags: ["JavaScript", "CSS"],
+            imgUrl: piedraImg,
+            repoUrl: "https://github.com/mpaucas/Piedra-Papel-y-Tijeras",
+        },
+        {
+            title: "E-commerce Lion",
+            description: "Tienda online con carrito, gestión de productos, facturación PDF y panel administrativo.",
+            tags: ["PHP", "MVC", "MySQL"],
+            imgUrl: ecommerceImg,
+            isPrivate: true,
+        },
+        {
+            title: "Estudiantes App",
+            description: "Aplicación MVC por capas para la gestión de estudiantes, con migraciones y SQL Server.",
+            tags: ["C#", ".NET 7", "SQL Server"],
+            imgUrl: estudiantesImg,
+            isPrivate: true,
         },
     ];
 
@@ -45,47 +84,20 @@ export const Projects = () => {
             <Container>
                 <Row>
                     <Col size={12}>
-                        <h2>Projects</h2>
-                        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
-                        <Tab.Container id="projects-tabs" defaultActiveKey="first">
-                            <Nav variant="pills" className="nav-pills mb-5 justify-content-center align-items-center" id="pills-tab">
-                                <Nav.Item>
-                                    <Nav.Link eventKey="first">Tab 1</Nav.Link>
-                                </Nav.Item>
-                                <Nav.Item>
-                                    <Nav.Link eventKey="second">Tab 2</Nav.Link>
-                                </Nav.Item>
-                                <Nav.Item>
-                                    <Nav.Link eventKey="third">Tab 3</Nav.Link>
-                                </Nav.Item>
-                            </Nav>
-                            <Tab.Content id="slideInUp">
-                                <Tab.Pane eventKey="first">
-                                    <Row>
-                                        {
-                                            projects.map((project, index) => {
-                                                return (
-                                                    <ProjectCard
-                                                        key={index}
-                                                        {...project}
-                                                    />
-                                                )
-                                            })
-                                        }
-                                    </Row>
-                                </Tab.Pane>
-                                <Tab.Pane eventKey="section">
-                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque quam, quod neque provident velit, rem explicabo excepturi id illo molestiae blanditiis, eligendi dicta officiis asperiores delectus quasi inventore debitis quo.</p>
-                                </Tab.Pane>
-                                <Tab.Pane eventKey="third">
-                                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque quam, quod neque provident velit, rem explicabo excepturi id illo molestiae blanditiis, eligendi dicta officiis asperiores delectus quasi inventore debitis quo.</p>
-                                </Tab.Pane>
-                            </Tab.Content>
-                        </Tab.Container>
+                        <h2>Proyectos</h2>
+                        <p>
+                            Una selección de aplicaciones y sistemas que he construido: frontend con React,
+                            backends en .NET y PHP, y proyectos personales donde pruebo nuevas tecnologías.
+                        </p>
+                        <Row>
+                            {projects.map((project) => (
+                                <ProjectCard key={project.title} {...project} />
+                            ))}
+                        </Row>
                     </Col>
                 </Row>
             </Container>
-            <img className="background-image-right" src={colorSharp2}/>
+            <img className="background-image-right" src={colorSharp2} alt="" />
         </section>
-    )
-}
+    );
+};

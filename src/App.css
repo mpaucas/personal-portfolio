@@ -618,3 +618,164 @@ nav.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon {
   letter-spacing: 0.5px;
   margin-top: 20px;
 }
+
+/* ===== Ajustes del portafolio personal ===== */
+.navbar-text a.vvd {
+  font-weight: 700;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 18px 34px;
+  font-size: 18px;
+  margin-left: 18px;
+  position: relative;
+  display: inline-block;
+  background-color: transparent;
+  text-decoration: none;
+  transition: 0.3s ease-in-out;
+}
+.navbar-text a.vvd span {
+  position: relative;
+  z-index: 1;
+}
+.navbar-text a.vvd::before {
+  content: "";
+  width: 0%;
+  height: 100%;
+  position: absolute;
+  background-color: #fff;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  transition: 0.3s ease-in-out;
+}
+.navbar-text a.vvd:hover {
+  color: #121212;
+}
+.navbar-text a.vvd:hover::before {
+  width: 100%;
+}
+
+.social-icon a svg {
+  font-size: 18px;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease-in-out;
+}
+.social-icon a:hover svg {
+  color: #121212;
+}
+
+.skill-slider .item h5 {
+  margin-bottom: 4px;
+}
+.skill-slider .item span {
+  display: block;
+  color: #B8B8B8;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
+.proj-imgbx img {
+  width: 100%;
+  display: block;
+}
+.proj-txtx {
+  padding: 0 16px;
+}
+.proj-txtx h4 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+.proj-txtx .proj-desc {
+  display: block;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+.proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.proj-tags .proj-tag {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.proj-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.proj-links a {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  padding-bottom: 1px;
+}
+.proj-links a:hover {
+  border-bottom-color: #fff;
+}
+.proj-links .proj-private {
+  font-size: 11px;
+  font-style: normal;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+@media (max-width: 767px) {
+  .proj-imgbx::before {
+    height: 100%;
+  }
+  .proj-txtx {
+    top: 50%;
+    opacity: 1;
+  }
+  .project p {
+    width: 90%;
+  }
+}
+
+/* Ajuste del titular para que quepa el rol rotativo */
+.banner h1 {
+  font-size: 54px;
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+@media (max-width: 991px) {
+  .banner h1 {
+    font-size: 42px;
+  }
+}
+@media (max-width: 575px) {
+  .banner h1 {
+    font-size: 34px;
+  }
+}
+
+/* Logo con tamaño consistente en todos los breakpoints */
+nav.navbar a.navbar-brand {
+  width: auto;
+}
+nav.navbar a.navbar-brand img {
+  width: 150px;
+  height: auto;
+}
+@media (max-width: 575px) {
+  nav.navbar a.navbar-brand img {
+    width: 120px;
+  }
+}
