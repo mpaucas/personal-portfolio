@@ -8,9 +8,9 @@ import TrackVisibility from 'react-on-screen';
 export const Banner = () => {
     const [loopNum, setLoopNum] = useState(0);
     const [isDeleting, setIsDeleting] = useState(false);
-    const toRotate = ["web Developer", "web Designer", "UI/UX Designer"];
+    const toRotate = ["Desarrollador Full Stack", "React & React Router", "Backend .NET / PHP"];
     const [text, setText] = useState('');
-    const [delta, setDetlta] = useState(300 - Math.random() * 100);
+    const [delta, setDelta] = useState(300 - Math.random() * 100);
     const period = 2000;
 
     useEffect(() => {
@@ -19,6 +19,7 @@ export const Banner = () => {
         }, delta)
 
         return () => { clearInterval(ticker) };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [text])
 
     const tick = () => {
@@ -29,17 +30,21 @@ export const Banner = () => {
         setText(updatedText);
 
         if (isDeleting) {
-            setDetlta(prevDelta => prevDelta / 2)
+            setDelta(prevDelta => prevDelta / 2)
         }
 
         if (!isDeleting && updatedText === fullText) {
             setIsDeleting(true);
-            setDetlta(period);
+            setDelta(period);
         } else if (isDeleting && updatedText === '') {
             setIsDeleting(false);
             setLoopNum(loopNum + 1);
-            setDetlta(500);
+            setDelta(500);
         }
+    }
+
+    const scrollToContact = () => {
+        document.getElementById("connect")?.scrollIntoView({ behavior: "smooth" });
     }
 
     return (
@@ -48,18 +53,23 @@ export const Banner = () => {
                 <Row className="align-items-center">
                     <Col xs={12} md={6} xl={7}>
                         <TrackVisibility>
-                        {({ isVisible }) => 
-                            <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
-                                <span className="tagline">Welcome to my Portfolio</span>
-                                <h1>{`Hi I'm Michel Paucas `}<br></br><span className="wrap">{text}</span></h1>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt</p>
-                                <button onClick={() => console.log('connet')}>Let's connect <ArrowRightCircle size={25} /></button>
-                            </div>
-                        }
+                            {({ isVisible }) =>
+                                <div className={isVisible ? "animate__animated animate__fadeIn" : ""}>
+                                    <span className="tagline">Bienvenido a mi portafolio</span>
+                                    <h1>{`Hola, soy Michael Paucas `}<br></br><span className="wrap">{text}</span></h1>
+                                    <p>
+                                        Construyo aplicaciones web de punta a punta: interfaces con React,
+                                        APIs y servicios con .NET o PHP, y bases de datos relacionales.
+                                    </p>
+                                    <button onClick={scrollToContact} type="button">
+                                        Hablemos <ArrowRightCircle size={25} />
+                                    </button>
+                                </div>
+                            }
                         </TrackVisibility>
                     </Col>
                     <Col xs={12} md={6} xl={5}>
-                        <img src={headerImg} alt="Header Img" />
+                        <img src={headerImg} alt="Ilustración de desarrollo web" />
                     </Col>
                 </Row>
             </Container>

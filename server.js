@@ -1,55 +1,63 @@
+require("dotenv").config();
 const express = require("express");
-const router = express.Router();
 const cors = require("cors");
 const nodemailer = require("nodemailer");
 
-// server used to send send emails
+const PORT = process.env.PORT || 5000;
+const CONTACT_TO = process.env.CONTACT_TO;
+
 const app = express();
+const router = express.Router();
+
 app.use(cors());
 app.use(express.json());
 app.use("/", router);
-app.listen(5000, () => console.log("Inicio de servidor"));
+app.listen(PORT, () => console.log(`Servidor de contacto en puerto ${PORT}`));
 
 const contactEmail = nodemailer.createTransport({
-	host: "smtp.gmail.com",
-	port: 587,
-	secure: false,
-	auth: {
-		user: "********@gmail.com",
-		pass: "*********"
-	},
+  host: process.env.SMTP_HOST || "smtp.gmail.com",
+  port: Number(process.env.SMTP_PORT) || 587,
+  secure: false,
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
+  },
 });
 
 contactEmail.verify((error) => {
-	if (error) {
-		console.log(error);
-	} else {
-		console.log("Inicio para Envio");
-	}
+  if (error) {
+    console.error("Error configurando SMTP:", error.message);
+  } else {
+    console.log("SMTP listo para enviar correos");
+  }
 });
 
 router.post("/contact", (req, res) => {
-	const name = req.body.firstName + ' ' + req.body.lastName;
-	const email = req.body.email;
-	const message = req.body.message;
-	const phone = req.body.phone;
-	const mail = {
-		from: name,
-		to: "********@gmail.com",
-		subject: "Envio de formulario Contacto - Portfolio",
-		html: `<p>Name: ${name}</p>
-					 <p>Email: ${email}</p>
-					 <p>Phone: ${phone}</p>
-					 <p>Message: ${message}</p>`,
-	};
+  const { firstName = "", lastName = "", email = "", phone = "", message = "" } = req.body || {};
 
-	contactEmail.sendMail(mail, (error) => {
-		if (error) {
-			res.status(500).send(error.message);
-		} else {
-			// res.status(200).send(error.message);
-			res.json({ code: 200, status: "Mensaje enviado" });
-		}
-	});
+  if (!firstName || !email || !message) {
+    return res.status(400).json({ code: 400, status: "Faltan campos obligatorios" });
+  }
 
+  const name = `${firstName} ${lastName}`.trim();
+  const mail = {
+    from: process.env.SMTP_USER,
+    replyTo: email,
+    to: CONTACT_TO || process.env.SMTP_USER,
+    subject: "Contacto desde el portafolio",
+    html: `
+      <p><strong>Nombre:</strong> ${name}</p>
+      <p><strong>Email:</strong> ${email}</p>
+      <p><strong>Teléfono:</strong> ${phone}</p>
+      <p><strong>Mensaje:</strong></p>
+      <p>${message}</p>
+    `,
+  };
+
+  contactEmail.sendMail(mail, (error) => {
+    if (error) {
+      return res.status(500).json({ code: 500, status: error.message });
+    }
+    res.json({ code: 200, status: "Mensaje enviado" });
+  });
 });
