@@ -1,8 +1,8 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import contantImg from "../assets/img/contact-img.svg";
 
-const API_URL = process.env.REACT_APP_API_URL || "";
+const API_URL = import.meta.env.VITE_API_URL || "";
 
 export const Contact = () => {
     const formInitialDetails = {
@@ -42,7 +42,7 @@ export const Contact = () => {
             } else {
                 setStatus({ success: false, message: 'Algo salió mal, por favor intenta más tarde.' })
             }
-        } catch (error) {
+        } catch {
             setStatus({ success: false, message: 'No se pudo conectar con el servidor de contacto.' })
         } finally {
             setButtonText('Enviar');
@@ -90,3 +90,4 @@ export const Contact = () => {
         </section>
     )
 }
+
