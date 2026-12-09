@@ -1,4 +1,4 @@
-import { Col } from "react-bootstrap";
+﻿import { Col } from "react-bootstrap";
 
 export const ProjectCard = ({
     title,
@@ -36,10 +36,11 @@ export const ProjectCard = ({
                                 Código
                             </a>
                         )}
-                        {isPrivate && <span className="proj-private">Repo privado</span>}
+                        {isPrivate && <span className="proj-private">Proyecto privado</span>}
                     </div>
                 </div>
             </div>
         </Col>
     );
 };
+
