@@ -3,7 +3,6 @@ import { ProjectCard } from "./ProjectCard";
 import colorSharp2 from "../assets/img/color-sharp2.png";
 import netflixImg from "../assets/img/covers/netflix.svg";
 import shortlinkImg from "../assets/img/covers/shortlink.svg";
-import consolidadoImg from "../assets/img/covers/consolidado.svg";
 import cardiologiaImg from "../assets/img/covers/cardiologia.svg";
 import calculadoraImg from "../assets/img/covers/calculadora.svg";
 import climaImg from "../assets/img/covers/clima.svg";
@@ -26,13 +25,6 @@ export const Projects = () => {
             description: "Acortador de URLs con SSR, base de datos PostgreSQL y panel de enlaces.",
             tags: ["React Router 7", "Prisma", "PostgreSQL"],
             imgUrl: shortlinkImg,
-            isPrivate: true,
-        },
-        {
-            title: "Consolidado",
-            description: "Sistema empresarial en .NET con arquitectura de monolito modular, identidad y documentación.",
-            tags: [".NET", "Modular Monolith", "Docusaurus"],
-            imgUrl: consolidadoImg,
             isPrivate: true,
         },
         {
