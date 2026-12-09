@@ -1,6 +1,6 @@
 # Portafolio de Michael Paucas
 
-Sitio personal construido con **React**, **React Bootstrap** y un pequeño servicio **Express** para el formulario de contacto.
+Sitio personal construido con **React 18**, **Vite 7**, **React Bootstrap** y un pequeño servicio **Express** para el formulario de contacto.
 
 ## Contenido
 
@@ -11,38 +11,46 @@ Sitio personal construido con **React**, **React Bootstrap** y un pequeño servi
 
 ## Desarrollo
 
-Requiere Node.js 18+.
+Requiere Node.js 20+.
 
 ```sh
 npm install
 cp .env.example .env
-npm start
+npm run dev
 ```
 
-El frontend queda en `http://localhost:3000` y el API de contacto en `http://localhost:5000` (configurado con `proxy`).
-
-Para levantar también el servidor de correo:
+El frontend queda en `http://localhost:5173`. El API de contacto se levanta aparte:
 
 ```sh
 npm run server
 ```
 
+Configura `VITE_API_URL=http://localhost:5000` en `.env` para que el formulario apunte al API.
+
 ## Build
 
 ```sh
 npm run build
+npm run preview
 ```
 
-Genera la carpeta `build/` lista para desplegar en cualquier hosting estático.
+Genera `dist/`, listo para publicar en cualquier hosting estático.
 
 ## Variables de entorno
 
 | Variable | Uso |
 | --- | --- |
-| `REACT_APP_API_URL` | URL del API de contacto. Vacía si comparte dominio. |
+| `VITE_API_URL` | URL del API de contacto. Vacía si comparte dominio. |
 | `CONTACT_TO` | Correo que recibe los mensajes. |
 | `SMTP_HOST` / `SMTP_PORT` | Servidor SMTP. |
 | `SMTP_USER` / `SMTP_PASS` | Credenciales SMTP (usa una contraseña de aplicación). |
-| `REACT_APP_MAILCHIMP_*` | Integración opcional de Mailchimp. |
 
-> Las variables `REACT_APP_*` se incluyen en el bundle del navegador; no guardes secretos ahí.
+> Las variables `VITE_*` se incluyen en el bundle del navegador; no guardes secretos ahí.
+
+## Despliegue
+
+El workflow `.github/workflows/deploy.yml` publica el sitio en **GitHub Pages** en cada push a `master`:
+
+https://mpaucas.github.io/personal-portfolio/
+
+GitHub Pages solo aloja sitios estáticos, así que el formulario de contacto requiere desplegar `server.js` en otro servicio (Render, Railway, Vercel, etc.) y apuntar `VITE_API_URL` a esa URL.
