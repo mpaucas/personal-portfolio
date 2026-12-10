@@ -2,6 +2,7 @@ import { Container, Row, Col } from "react-bootstrap";
 import { ProjectCard } from "./ProjectCard";
 import colorSharp2 from "../assets/img/color-sharp2.png";
 import netflixImg from "../assets/img/covers/netflix.svg";
+import devboardImg from "../assets/img/covers/devboard.svg";
 import shortlinkImg from "../assets/img/covers/shortlink.svg";
 import cardiologiaImg from "../assets/img/covers/cardiologia.svg";
 import calculadoraImg from "../assets/img/covers/calculadora.svg";
@@ -12,6 +13,13 @@ import estudiantesImg from "../assets/img/covers/estudiantes.svg";
 
 export const Projects = () => {
     const projects = [
+        {
+            title: "DevBoard",
+            description: "Tablero de tareas full stack con auth JWT, refresh rotativo, tests de integración y CI.",
+            tags: ["React 19", ".NET 10", "PostgreSQL"],
+            imgUrl: devboardImg,
+            repoUrl: "https://github.com/mpaucas/devboard",
+        },
         {
             title: "Netflix Clone",
             description: "Clon de Netflix con autenticación, catálogo y reproducción. Desplegado en Firebase.",
